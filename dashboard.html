@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — KNHS Admin</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<div class="admin-shell">
+  <div class="admin-topbar">
+    <div class="container">
+      <a href="../index.html" class="brand">
+        <span class="brand-seal">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" fill="white"/>
+            <path d="M5 9.5V15c0 2 3 4 7 4s7-2 7-4V9.5" stroke="white" stroke-width="1.4" fill="none"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="eyebrow">Staff Access Only</span>
+          <strong>KNHS Admin Panel</strong>
+        </span>
+      </a>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a href="../index.html" class="btn btn-outline" style="background:transparent; color:var(--white); border-color:rgba(255,255,255,0.4); padding:9px 16px; font-size:0.85rem;">View Site</a>
+        <button id="logout-btn" class="btn btn-sky" style="padding:9px 16px; font-size:0.85rem;">Log Out</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="admin-main">
+    <div class="container">
+      <div class="admin-panel-head">
+        <div>
+          <span class="kicker" style="color:var(--green-main); font-weight:700; font-size:0.76rem; text-transform:uppercase; letter-spacing:0.08em;">Announcements</span>
+          <h1 style="font-size:1.6rem; margin-bottom:4px;">Manage Announcements</h1>
+          <p style="color:var(--ink-soft); margin:0;">Post, pin, and remove updates shown on the public website.</p>
+        </div>
+        <button id="export-btn" class="btn btn-outline">Export Backup (JSON)</button>
+      </div>
+
+      <div class="admin-grid">
+        <!-- New announcement form -->
+        <div class="panel">
+          <h2>Post New Announcement</h2>
+          <p class="panel-sub">This appears on the website immediately after posting.</p>
+          <form id="announce-form">
+            <div class="form-field">
+              <label for="title">Title</label>
+              <input type="text" id="title" placeholder="e.g. Enrollment Schedule for Grade 7" required maxlength="90">
+            </div>
+            <div class="form-field">
+              <label for="body">Details</label>
+              <textarea id="body" placeholder="Write the announcement details here..." required maxlength="500"></textarea>
+            </div>
+            <div class="form-field">
+              <label for="date">Date</label>
+              <input type="date" id="date" required>
+            </div>
+            <div class="form-field">
+              <label>Category</label>
+              <div class="badge-row">
+                <label class="radio-pill"><input type="radio" name="category" value="academic" checked> Academic</label>
+                <label class="radio-pill"><input type="radio" name="category" value="event"> Event</label>
+                <label class="radio-pill"><input type="radio" name="category" value="urgent"> Urgent</label>
+              </div>
+            </div>
+            <div class="form-field">
+              <label class="radio-pill" style="width:fit-content;">
+                <input type="checkbox" id="pinned"> Pin to top of announcements
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Post Announcement</button>
+          </form>
+        </div>
+
+        <!-- Existing announcements list -->
+        <div class="panel">
+          <h2>Current Announcements</h2>
+          <p class="panel-sub">Pinned items always appear first on the public site.</p>
+          <ul class="admin-list" id="admin-announce-list">
+            <!-- Populated by script -->
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast">Saved.</div>
+
+<script src="../assets/js/data.js"></script>
+<script>
+  // --- Auth guard ---
+  if (!KNHS_DATA.isLoggedIn()) {
+    window.location.href = "login.html";
+  }
+
+  document.getElementById('logout-btn').addEventListener('click', function () {
+    KNHS_DATA.logout();
+    window.location.href = "login.html";
+  });
+
+  document.getElementById('export-btn').addEventListener('click', function () {
+    KNHS_DATA.exportJSON();
+  });
+
+  // Default date field to today
+  document.getElementById('date').value = new Date().toISOString().slice(0, 10);
+
+  const CATEGORY_LABEL = { academic: "Academic", event: "Event", urgent: "Urgent" };
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  function formatDate(iso) {
+    const d = new Date(iso + "T00:00:00");
+    return d.toLocaleDateString("en-PH", { year: "numeric", month: "short", day: "numeric" });
+  }
+
+  function escapeHTML(str) {
+    const div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function renderList() {
+    const list = document.getElementById('admin-announce-list');
+    const items = KNHS_DATA.getAll();
+    if (items.length === 0) {
+      list.innerHTML = `<div class="admin-empty-state">No announcements posted yet. Use the form to add one.</div>`;
+      return;
+    }
+    list.innerHTML = items.map((item) => `
+      <li class="admin-item">
+        <div>
+          <div class="meta">${formatDate(item.date)} &middot; ${CATEGORY_LABEL[item.category] || 'Notice'}${item.pinned ? ' &middot; 📌 Pinned' : ''}</div>
+          <h4>${escapeHTML(item.title)}</h4>
+          <p>${escapeHTML(item.body)}</p>
+        </div>
+        <div class="admin-item-actions">
+          <button class="icon-btn" title="${item.pinned ? 'Unpin' : 'Pin to top'}" data-action="pin" data-id="${item.id}">
+            <svg viewBox="0 0 24 24" fill="${item.pinned ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M12 17v5M9 3h6l-1 7 4 3H6l4-3-1-7z"/></svg>
+          </button>
+          <button class="icon-btn danger" title="Delete" data-action="delete" data-id="${item.id}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0l-1 14a2 2 0 01-2 2H7a2 2 0 01-2-2L4 6h16z"/></svg>
+          </button>
+        </div>
+      </li>
+    `).join('');
+
+    list.querySelectorAll('[data-action="delete"]').forEach((btn) => {
+      btn.addEventListener('click', function () {
+        if (confirm('Delete this announcement? This cannot be undone.')) {
+          KNHS_DATA.remove(btn.dataset.id);
+          renderList();
+          showToast('Announcement deleted.');
+        }
+      });
+    });
+    list.querySelectorAll('[data-action="pin"]').forEach((btn) => {
+      btn.addEventListener('click', function () {
+        KNHS_DATA.togglePin(btn.dataset.id);
+        renderList();
+        showToast('Updated.');
+      });
+    });
+  }
+
+  document.getElementById('announce-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const title = document.getElementById('title').value.trim();
+    const body = document.getElementById('body').value.trim();
+    const date = document.getElementById('date').value;
+    const category = document.querySelector('input[name="category"]:checked').value;
+    const pinned = document.getElementById('pinned').checked;
+
+    if (!title || !body || !date) return;
+
+    KNHS_DATA.add({ title, body, date, category, pinned });
+    e.target.reset();
+    document.getElementById('date').value = new Date().toISOString().slice(0, 10);
+    renderList();
+    showToast('Announcement posted to the website.');
+  });
+
+  renderList();
+</script>
+</body>
+</html>

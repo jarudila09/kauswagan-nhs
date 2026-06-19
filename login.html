@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login — Kauswagan National High School</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<div class="admin-shell">
+  <div class="admin-topbar">
+    <div class="container">
+      <a href="../index.html" class="brand">
+        <span class="brand-seal">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" fill="white"/>
+            <path d="M5 9.5V15c0 2 3 4 7 4s7-2 7-4V9.5" stroke="white" stroke-width="1.4" fill="none"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="eyebrow">Staff Access Only</span>
+          <strong>KNHS Admin Panel</strong>
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <main class="admin-main">
+    <div class="login-wrap">
+      <span class="brand-seal" style="width:54px; height:54px;">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:30px;height:30px;">
+          <path d="M12 2L2 7l10 5 10-5-10-5z" fill="white"/>
+          <path d="M5 9.5V15c0 2 3 4 7 4s7-2 7-4V9.5" stroke="white" stroke-width="1.4" fill="none"/>
+        </svg>
+      </span>
+      <h1>Admin Login</h1>
+      <p class="lede">Sign in to manage school announcements.</p>
+
+      <div class="login-error" id="login-error">Incorrect password. Please try again.</div>
+
+      <form id="login-form">
+        <div class="form-field">
+          <label for="password">Admin Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter admin password" required autofocus>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Log In</button>
+      </form>
+      <p class="form-note" style="text-align:center; margin-top:18px;">
+        <a href="../index.html" style="color:var(--green-main); font-weight:600; text-decoration:none;">&larr; Back to website</a>
+      </p>
+    </div>
+  </main>
+</div>
+
+<script src="../assets/js/data.js"></script>
+<script>
+  // If already logged in, skip straight to dashboard
+  if (KNHS_DATA.isLoggedIn()) {
+    window.location.href = "dashboard.html";
+  }
+
+  document.getElementById('login-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const password = document.getElementById('password').value;
+    const errorBox = document.getElementById('login-error');
+    if (KNHS_DATA.login(password)) {
+      window.location.href = "dashboard.html";
+    } else {
+      errorBox.classList.add('show');
+      document.getElementById('password').value = '';
+      document.getElementById('password').focus();
+    }
+  });
+</script>
+</body>
+</html>

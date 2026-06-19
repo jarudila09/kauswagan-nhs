@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us — Kauswagan National High School</title>
+<meta name="description" content="Contact information and location for Kauswagan National High School.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <span>Department of Education &middot; Region X &middot; Division of Lanao del Norte</span>
+    <div class="topbar-links">
+      <a href="contact.html">Contact</a>
+      <a href="admin/login.html">Admin</a>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <span class="brand-seal">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L2 7l10 5 10-5-10-5z" fill="white"/>
+          <path d="M5 9.5V15c0 2 3 4 7 4s7-2 7-4V9.5" stroke="white" stroke-width="1.4" fill="none"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="eyebrow">Est. Public Secondary School</span>
+        <strong>Kauswagan National High School</strong>
+      </span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="academics.html">Academics</a>
+      <a href="announcements.html">Announcements</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Contact</div>
+    <span class="kicker">Get in Touch</span>
+    <h1>Contact Us</h1>
+    <p>Have a question for the school administration? Reach out through any of the channels below.</p>
+  </div>
+</div>
+
+<section>
+  <div class="container contact-grid">
+    <div>
+      <h2 style="font-size:1.3rem;">Send a Message</h2>
+      <p style="color:var(--ink-soft); margin-bottom:24px;">This form opens your email app addressed to the school office — no message is sent through this website directly.</p>
+      <form id="contact-form" action="#" method="get">
+        <div class="form-field">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Juan Dela Cruz" required>
+        </div>
+        <div class="form-field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-field">
+          <label for="subject">Subject</label>
+          <select id="subject" name="subject">
+            <option value="Enrollment Inquiry">Enrollment Inquiry</option>
+            <option value="Document Request">Document Request</option>
+            <option value="General Question">General Question</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+        <p class="form-note">This will open your default email app with the message pre-filled.</p>
+      </form>
+    </div>
+
+    <div>
+      <h2 style="font-size:1.3rem;">School Information</h2>
+      <ul class="info-list">
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <div>
+            <strong>Address</strong>
+            <span>Kauswagan, Lanao del Norte, Philippines</span>
+          </div>
+        </li>
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg></span>
+          <div>
+            <strong>Telephone</strong>
+            <span>(063) 000-0000</span>
+          </div>
+        </li>
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg></span>
+          <div>
+            <strong>Email</strong>
+            <span>knhs.info@deped.gov.ph</span>
+          </div>
+        </li>
+        <li>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+          <div>
+            <strong>Office Hours</strong>
+            <span>Monday – Friday, 7:00 AM – 5:00 PM</span>
+          </div>
+        </li>
+      </ul>
+
+      <div style="margin-top:28px; background:var(--sky-soft); border:1px solid var(--line); border-radius:var(--radius); padding:18px;">
+        <strong style="display:block; margin-bottom:6px;">Looking for school updates?</strong>
+        <span style="font-size:0.9rem; color:var(--ink-soft);">Visit the <a href="announcements.html" style="color:var(--green-main); font-weight:600;">Announcements</a> page for the latest official notices.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Kauswagan National High School</h4>
+        <p>Providing accessible, quality public secondary education to the youth of Kauswagan and its surrounding communities.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">About the School</a></li>
+          <li><a href="academics.html">Academics</a></li>
+          <li><a href="announcements.html">Announcements</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Kauswagan, Lanao del Norte, Philippines</p>
+        <p>knhs.info@deped.gov.ph</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Kauswagan National High School. All rights reserved.</span>
+      <a href="admin/login.html">Admin Login</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  document.getElementById('contact-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const subject = document.getElementById('subject').value;
+    const message = document.getElementById('message').value;
+    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+    window.location.href = `mailto:knhs.info@deped.gov.ph?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>
+</body>
+</html>
